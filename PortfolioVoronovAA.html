@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Антон Воронов — цифровое портфолио</title>
+<meta name="description" content="Портфолио Антона Воронова: студент 4 курса ЧГУ, профиль «Программная инженерия». Кейсы: компьютерное зрение (производственная практика), мобильное приложение «Умное расписание ЧГУ», цифровой двойник ККЦ на базе AnyLogic.">
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --ink:#1d2433; --muted:#5b6472;
+    --line:#e5e9f0; --accent:#2563eb; --accent-dark:#1e46c0; --accent-soft:#eef3fe;
+    --warn-bg:#fff7ed; --warn-ink:#9a5b13; --warn-line:#f5d0a9;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.6}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  section{padding:40px 0 8px;scroll-margin-top:78px}
+  a{color:var(--accent)}
+  .topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .navrow{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .brand{font-weight:700;letter-spacing:.02em;color:var(--accent-dark)}
+  nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+  nav a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:600}
+  nav a:hover{color:var(--accent-dark)}
+  .tag{text-transform:uppercase;letter-spacing:.09em;font-size:12px;font-weight:700;color:var(--accent)}
+  h1{font-size:32px;margin:10px 0 4px;line-height:1.2}
+  h2{font-size:26px;margin:6px 0 18px;line-height:1.25}
+  h3{font-size:19px;margin:2px 0 4px;line-height:1.35}
+  p{margin:8px 0}
+  .sub{color:var(--muted);font-weight:600;margin:2px 0 10px}
+  .muted{color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+  .hero .head{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .avatar{width:76px;height:76px;border-radius:50%;background:var(--accent);color:#fff;overflow: hidden;
+    display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;flex:0 0 auto}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .chip{background:var(--accent-soft);color:var(--accent-dark);border:1px solid #d7e3fb;
+    border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+  .pill{display:inline-block;background:var(--warn-bg);color:var(--warn-ink);
+    border:1px solid var(--warn-line);border-radius:999px;padding:3px 12px;
+    font-size:12.5px;font-weight:700;margin-bottom:10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+  ul.tight,ol.tight{margin:6px 0;padding-left:20px}
+  ul.tight li,ol.tight li{margin:5px 0}
+  .timeline{list-style:none;padding:0;margin:0}
+  .timeline li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+  .timeline li:first-child{border-top:none}
+  .when{flex:0 0 92px;font-weight:700;color:var(--accent-dark);font-size:14px;padding-top:2px}
+  .what strong{display:block}
+  .what span{color:var(--muted);font-size:14.5px}
+  .case{margin-bottom:18px}
+  .case-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+  .case-num{background:var(--accent);color:#fff;border-radius:8px;padding:2px 10px;
+    font-size:13px;font-weight:700;white-space:nowrap}
+  .status{color:var(--muted);font-size:13.5px;font-weight:600}
+  .case-body{margin:0}
+  .row{display:grid;grid-template-columns:132px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+  .row:first-child{border-top:none}
+  .row dt{font-weight:700;color:var(--accent-dark);font-size:14px}
+  .row dd{margin:0}
+  .row dd ol{margin:2px 0;padding-left:20px}
+  .row dd ol li{margin:4px 0}
+  .note{color:var(--muted);font-size:14px}
+  footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 26px;color:var(--muted);font-size:13.5px}
+  @media (max-width:760px){
+    .grid2,.grid3{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr;gap:2px}
+    h1{font-size:26px}
+    section{padding:32px 0 6px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap navrow">
+    <div class="brand">АВ · портфолио</div>
+    <nav>
+      <a href="#about">О себе</a>
+      <a href="#resume">Резюме</a>
+      <a href="#cases">Кейсы</a>
+      <a href="#certs">Сертификаты</a>
+      <a href="#skills">Навыки</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ГЛАВНАЯ / О СЕБЕ -->
+  <section id="about">
+    <div class="tag">Главная / О себе</div>
+    <div class="head">
+      <div class="avatar"> <img src="AV.png" alt="АВ"></div>
+      <div>
+        <h1>Антон Воронов</h1>
+        <p class="sub">Студент 4 курса, профиль «Программная инженерия» · Череповецкий государственный университет</p>
+      </div>
+    </div>
+    <div class="card">
+      <p>Студент-разработчик: участвовал в командных проектах — компьютерное зрение на производственной практике в ЦРБСС «Северстали», мобильное приложение «Умное расписание ЧГУ», спецификация и проектирование графической оболочки цифрового двойника. Сейчас готовлю дипломную работу по цифровому двойнику кислородно-конвертерного цеха: имитационное моделирование в AnyLogic.</p>
+      <p>Учусь на 4 курсе ЧГУ, выпуск — июнь 2027 года. Разрабатываю на Python (OpenCV, NumPy) и Java, верстаю страницы на HTML/CSS, веду проектную документацию. Любимое направление — 3D (Blender): развиваю его параллельно с разработкой и планирую связать с ним будущую подработку.</p>
+      <p>Я студент, который уже поучаствовал в реальных задачах: готовил датасет для обучения нейросети, делал макеты и тестировал мобильное приложение, проектировал графическую оболочку цифрового двойника. Ищу стажировку или подработку — с нормированным графиком.</p>
+      <div class="chips">
+        <span class="chip">выпуск — июнь 2027</span>
+        <span class="chip">Python · Java · OpenCV</span>
+        <span class="chip">AnyLogic (Java) · Blender</span>
+        <span class="chip">готов к стажировке</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- РЕЗЮМЕ / КАРЬЕРА -->
+  <section id="resume">
+    <div class="tag">Резюме / Карьера</div>
+    <h2>Кратко об образовании и опыте</h2>
+    <div class="card" style="margin-bottom:14px">
+      <h3>Профиль и компетенции</h3>
+      <p>Основное направление — разработка и проектирование ПО. Параллельно развиваю 3D-графику. Навыки разбиты на группы, чтобы нужные компетенции были видны сразу; под конкретную вакансию состав и порядок групп корректируются.</p>
+      <dl class="case-body">
+        <div class="row"><dt>Разработка</dt><dd>Python (OpenCV, NumPy) — базовый уровень · Java · HTML/CSS · основы SQL · Git/GitHub</dd></div>
+        <div class="row"><dt>Проектирование ПО</dt><dd>функциональные требования · UML: варианты использования, классы, последовательности, состояния, деятельность · проектирование пакетов и классов</dd></div>
+        <div class="row"><dt>Моделирование</dt><dd>AnyLogic — имитационное моделирование, программирование моделей на Java</dd></div>
+        <div class="row"><dt>Данные и тесты</dt><dd>разметка изображений и подготовка датасетов (AnyLabeling → COCO) · функциональное тестирование (QA)</dd></div>
+        <div class="row"><dt>Дизайн и документы</dt><dd>UI/UX-макеты (Draw.io) · проектная документация и отчёты</dd></div>
+        <div class="row"><dt>3D-графика</dt><dd>Blender — модели и сцены (осваиваю) · дополнительное направление</dd></div>
+      </dl>
+      <p class="note">Резюме общее, поэтому навыки разбиты на группы: при отклике на конкретную позицию лишние группы в резюме не включаются. Например, в резюме для вакансии разработчика первыми идут группы «Разработка» и «Проектирование ПО», а для подработки в 3D-графике — группа «3D-графика».</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Образование</h3>
+        <p><strong>ФГБОУ ВО «Череповецкий государственный университет»</strong></p>
+        <p>«Программная инженерия», бакалавриат · 2023–2027 (4 курс)</p>
+        <p class="note">Ключевые дисциплины: программирование (Python, Java), мобильное программирование, имитационное моделирование (AnyLogic), 3D-моделирование, проектирование интерфейсов.</p>
+      </div>
+      <div class="card">
+        <h3>Цель</h3>
+        <p>Стажировка на позиции стажёра-разработчика в IT-компании либо подработка в 3D-моделировании и визуализации (Blender) — с нормированным графиком.</p>
+        <p class="note">Ближайшие шаги: резюме и GitHub-портфолио — до 1 марта 2027, отклики на стажировки — до 15 апреля 2027.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Опыт и планы</h3>
+      <ul class="timeline">
+        <li>
+          <div class="when">лето 2026</div>
+          <div class="what">
+            <strong>Производственная практика — ЦРБСС АО «Северсталь-Менеджмент»</strong>
+            <span>Компьютерное зрение: подготовил датасет изображений ковша (разметка в AnyLabeling, 917 изображений, формат COCO). Команда разработала алгоритм детектирования аномалий на OpenCV и обучила модели Mask R-CNN и Faster R-CNN; я участвовал в разработке и отвечал за данные.</span>
+          </div>
+        </li>
+        <li>
+          <div class="when">осень 2026</div>
+          <div class="what">
+            <strong>Командный проект «Умное расписание ЧГУ» (Android)</strong>
+            <span>Дисциплина «Мобильное программирование», команда из 4 человек. Мои роли: UI/UX-дизайнер (макеты экранов в Draw.io), тестировщик (QA), оформление отчёта.</span>
+          </div>
+        </li>
+        <li>
+          <div class="when">2026–2027</div>
+          <div class="what">
+            <strong>Курсовой проект и дипломная работа — цифровой двойник ККЦ</strong>
+            <span>Выполнил спецификацию и логическое проектирование графической оболочки: функциональные требования, UML-модели, пакеты и классы (лабораторные по САППО, 2026). Дальше — защита курсового (май 2027) и дипломная работа по имитационному моделированию в AnyLogic (защита — до 30 июня 2027).</span>
+          </div>
+        </li>
+        <li>
+          <div class="when">далее</div>
+          <div class="what">
+            <strong>Планы</strong>
+            <span>Стажировка разработчика или подработка (в разработке или 3D), личные проекты в свободном темпе.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- КЕЙСЫ -->
+  <section id="cases">
+    <div class="tag">Кейсы</div>
+    <h2>Какие задачи я решал</h2>
+    <p class="note" style="margin-bottom:16px">Кейсы описаны по схеме «Ситуация → Задача → Действие → Результат». Честно помечаю статус: что уже сделано, а что — в работе.</p>
+
+    <article class="card case">
+      <div class="case-head">
+        <span class="case-num">Кейс 1</span>
+        <h3>Компьютерное зрение для контроля металлургического ковша</h3>
+        <span class="status">производственная практика, ЦРБСС АО «Северсталь-Менеджмент» · лето 2026 · готово</span>
+      </div>
+      <dl class="case-body">
+        <div class="row"><dt>Ситуация</dt><dd>При разливке стали износ футеровки ковша может привести к прорыву расплава. Признак локального перегрева — резкое увеличение яркости вокруг ковша, и его нужно обнаруживать автоматически по видеопотоку, а не визуальным осмотром.</dd></div>
+        <div class="row"><dt>Задача</dt><dd>Командная задача — обучить нейросеть распознаванию ковша и разработать алгоритм детектирования аномалии. Моя роль — подготовка датасета из разметки изображений; алгоритм — командная часть, в разработке которой я участвовал.</dd></div>
+        <div class="row"><dt>Действия</dt><dd>
+          <ol>
+            <li>Разбивал видеозаписи с производственных камер на кадры и отфильтровывал кадры без ковша.</li>
+            <li>Размечал изображения в AnyLabeling: полигональные контуры класса «ковш» (ladle).</li>
+            <li>Собрал датасет из 917 размеченных изображений и конвертировал разметку в формат COCO.</li>
+            <li>Командой был разработан алгоритм на Python и OpenCV: по маске ковша выделяется область вокруг него и фиксируется резкий рост яркости.</li>
+            <li>Оформил отчёт по практике.</li>
+          </ol>
+        </dd></div>
+        <div class="row"><dt>Результат</dt><dd>Датасет из 917 размеченных изображений готов; команда обучила на нём модели Mask R-CNN и Faster R-CNN. Разработанный командой алгоритм определяет аномалию по резкому росту яркости вокруг ковша и выводит на кадре статус ALARM или NORMAL. Итоги практики оформлены в отчёт.</dd></div>
+        <div class="row"><dt>Мои навыки</dt><dd>подготовка датасетов для нейросетей · разметка данных (AnyLabeling, labelme → COCO) · Python · NumPy · OpenCV (участие в командной разработке алгоритма) · отчётная документация · командная работа</dd></div>
+      </dl>
+    </article>
+
+    <article class="card case">
+      <div class="case-head">
+        <span class="case-num">Кейс 2</span>
+        <h3>Мобильное приложение «Умное расписание ЧГУ»</h3>
+        <span class="status">командный проект по дисциплине «Мобильное программирование» · осень 2026 · готово</span>
+      </div>
+      <dl class="case-body">
+        <div class="row"><dt>Ситуация</dt><dd>Расписание ЧГУ на сайте периодически недоступно, а мобильный интернет в аудиториях и корпусах работает нестабильно — студентам нужен офлайн-доступ к расписанию.</dd></div>
+        <div class="row"><dt>Задача</dt><dd>В команде из четырёх человек спроектировать и реализовать Android-приложение с офлайн-режимом и умным будильником. Мои роли — UI/UX-дизайнер и тестировщик (QA), плюс оформление отчёта по проекту.</dd></div>
+        <div class="row"><dt>Действия</dt><dd>
+          <ol>
+            <li>Разработал макеты экранов приложения в Draw.io: расписание, будильники, настройки, светлая и тёмная темы.</li>
+            <li>Сценарии пользователей прорабатывались командой: выбор группы, лента дат, карточки пар, будильник по корпусу. Моя задача — отразить согласованные сценарии в макетах экранов и описать их в документации проекта.</li>
+            <li>Составил тест-кейсы и провёл функциональное тестирование: офлайн-режим, обновление без сети, лента дат.</li>
+            <li>Оформил отчёт по проекту.</li>
+          </ol>
+        </dd></div>
+        <div class="row"><dt>Результат</dt><dd>Приложение реализовано командой на Kotlin (Jetpack Compose, Room): расписание доступно офлайн, будильник рассчитывает время подъёма с учётом дороги до корпуса. Проведённое мной тестирование пройдено, отчёт сдан.</dd></div>
+        <div class="row"><dt>Мои навыки</dt><dd>UI/UX-макеты (Draw.io) · документирование сценариев и решений команды · функциональное тестирование (QA) · командная работа (Git/GitHub) · проектная документация</dd></div>
+      </dl>
+    </article>
+
+    <article class="card case">
+      <div class="case-head">
+        <span class="case-num">Кейс 3</span>
+        <h3>Цифровой двойник кислородно-конвертерного цеха на базе AnyLogic</h3>
+        <span class="status">курсовой проект и дипломная работа · 2026–2027 · в работе, защита ВКР — до 30 июня 2027</span>
+      </div>
+      <dl class="case-body">
+        <div class="row"><dt>Ситуация</dt><dd>Дипломная работа продолжает курсовой проект по дисциплине «Спецификация, архитектура и проектирование ПО». Цифровой двойник кислородно-конвертерного цеха (ККЦ) строится вокруг имитационной модели в AnyLogic: гибридная дискретно-событийная и агентная модель с 2D-планом и 3D-сценой — 18 агрегатов, мостовые краны, железнодорожный транспорт. Для модели проектируется графическая оболочка.</dd></div>
+        <div class="row"><dt>Задача</dt><dd>Моя часть проекта — разработать спецификации и выполнить логическое проектирование графической оболочки: от функциональных требований до детальных диаграмм классов.</dd></div>
+        <div class="row"><dt>Действия</dt><dd>
+          <ol>
+            <li>Сформулировал функциональные требования к оболочке: визуализация пространственной структуры цеха, маршруты плавок, состояние оборудования и процессов, интерактивность и навигация.</li>
+            <li>Построил диаграмму вариантов использования (семь вариантов — от просмотра цеха до отслеживания транспортных объектов) и описал типичные ходы событий.</li>
+            <li>Построил контекстную диаграмму классов, диаграммы последовательностей системы, диаграмму переходов состояний и диаграмму деятельности.</li>
+            <li>Выполнил логическое проектирование: выделил пять пакетов системы («Интерфейс», «Визуализация», «Логистика», «Данные», «Предметная область») и детально спроектировал классы пакета «Интерфейс» — главное окно, панель управления, панель параметров, вкладка «Маршрут плавки», окно слежения.</li>
+<li>Реализовал функционал — панель параметров, отслеживание маршрутов, 3D-визуализацию цеха и агрегатов, отслеживание подвижных транспортных объектов, переключение режимов отображения цеха в 3D визуализации (схема/3D-помещение).</li>
+          </ol>
+        </dd></div>
+        <div class="row"><dt>Результат</dt><dd>Комплект спецификаций и проектных диаграмм, а также часть реализации предоставленна заказчику. Оболочка проектируется под данные модели: транспортный граф из 87 узлов и 1657 рёбер, маршрутизация по алгоритму Дейкстры, план плавок загружается из Excel. Дальше — защита курсового (май 2027), реализация и защита ВКР (до 30 июня 2027).</dd></div>
+        <div class="row"><dt>Мои навыки</dt><dd>AnyLogic — программирование моделей на Java · имитационное моделирование · UML: варианты использования, классы, последовательности, состояния, деятельность · функциональные требования · проектирование пакетов и классов · техническая документация</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <!-- ОБРАЗОВАНИЕ И СЕРТИФИКАТЫ -->
+  <section id="certs">
+    <div class="tag">Образование и сертификаты</div>
+    <h2>Дипломы и сертификаты</h2>
+    <div class="card">
+      <span class="pill">раздел обновляется · декабрь 2026</span>
+      <p><strong>Череповецкий государственный университет</strong> — «Программная инженерия», бакалавриат, 2023–2027 (аттестации по дисциплинам — по запросу).</p>
+      <p>Сертификаты Stepik по карьерным темам («Дорожная карта», «Карьера 2026», «Способы заочной самопрезентации») — в плане на декабрь 2026 года: сканы сертификатов добавлю в этот раздел до сдачи зачёта.</p>
+    </div>
+  </section>
+
+  <!-- НАВЫКИ -->
+  <section id="skills">
+    <div class="tag">Навыки</div>
+    <h2>Ключевые компетенции</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Разработка</h3>
+        <ul class="tight">
+          <li>Python — OpenCV, NumPy, подготовка датасетов (базовый уровень)</li>
+          <li>Java</li>
+          <li>HTML/CSS — вёрстка страниц</li>
+          <li>Основы SQL</li>
+          <li>Git / GitHub</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Моделирование и проектирование</h3>
+        <ul class="tight">
+          <li>AnyLogic — имитационное моделирование; программирование моделей на Java</li>
+          <li>UML — варианты использования, классы, последовательности, состояния, деятельность</li>
+          <li>Разработка функциональных требований и спецификаций ПО</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Практики</h3>
+        <ul class="tight">
+          <li>UI/UX-макеты (Draw.io)</li>
+          <li>Функциональное тестирование (QA)</li>
+          <li>Разметка данных для нейросетей (AnyLabeling, labelme → COCO)</li>
+          <li>Проектная документация и отчёты</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3D-графика</h3>
+        <ul class="tight">
+          <li>Blender — модели и сцены</li>
+          <li>Дополнительное направление: развиваю параллельно с разработкой</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ И РЕКОМЕНДАЦИИ -->
+  <section id="reviews">
+    <div class="tag">Отзывы и рекомендации</div>
+    <h2>Что говорят о моей работе</h2>
+    <div class="card">
+      <span class="pill">раздел обновляется</span>
+      <p>Пока я студент 4 курса, поэтому профессиональных отзывов ещё нет — раздел заполню по мере появления.</p>
+      <p>Первые рекомендации ожидаются после защиты дипломной работы (июнь 2027). Отзывы руководителей практики и курсового проекта предоставлю по запросу.</p>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section id="contacts">
+    <div class="tag">Контакты</div>
+    <h2>Как со мной связаться</h2>
+    <div class="grid3">
+      <div class="card">
+        <h3>Email</h3>
+        <p class="muted">добавляется</p>
+      </div>
+      <div class="card">
+        <h3>Telegram</h3>
+        <p class="muted">добавляется</p>
+      </div>
+      <div class="card">
+        <h3>GitHub</h3>
+        <p class="muted">с марта 2027 (по плану)</p>
+      </div>
+    </div>
+    <p class="note">Контакты обновляются перед сдачей задания. Задать вопросы о проектах можно через преподавателя или при личной встрече.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 Антон Воронов · Портфолио выполнено в рамках дисциплины «Технология карьеры», Задание 3 (ЧГУ) · Обновлено: декабрь 2026
+  </div>
+</footer>
+
+
+
+</body></html>
